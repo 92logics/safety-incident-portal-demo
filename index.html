@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Safety Incident Reporting Portal — concept demo by 92 Logics</title>
+<meta name="description" content="Mobile-friendly incident form, risk matrix and AI incident categorisation for EHS teams. Concept demo by 92 Logics. Example data only.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-banner" role="note"><strong>Concept:</strong> modernised replacement for a legacy WebForms screen</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="logo" aria-hidden="true">🦺</span><span>Safety Portal <small>concept demo</small></span></a>
+    <div class="tabs" role="tablist" aria-label="Demo screens">
+      <button type="button" role="tab" id="tab-report" aria-controls="report" aria-selected="true" tabindex="0">Report incident</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap page-head">
+    <div>
+      <h1>Safety incident reporting, modernised</h1>
+      <p class="lead">A mobile-friendly incident form with a risk matrix, recent reports, and AI suggestions for incident category.</p>
+    </div>
+    <span class="chip" title="All names, numbers and records on this page are made up">Example data</span>
+  </div>
+<section class="wrap panel" role="tabpanel" id="report" aria-labelledby="tab-report" >
+
+<div class="grid split">
+  <form class="card" id="incForm" novalidate>
+    <h2>Report an incident</h2>
+    <p class="small muted">Mobile-friendly form. <span class="chip">Example data</span></p>
+    <label for="iType">Type</label>
+    <select id="iType"><option>Injury</option><option>Near miss</option><option>Property damage</option><option>Environmental spill</option><option>Unsafe condition</option></select>
+    <label for="iLoc">Location</label><input id="iLoc" type="text" required placeholder="e.g. Warehouse bay 3">
+    <div class="grid g2"><div><label for="iDate">Date</label><input id="iDate" type="date" value="2026-12-22"></div><div><label for="iTime">Time</label><input id="iTime" type="time" value="14:10"></div></div>
+    <label for="iDesc">What happened?</label><textarea id="iDesc" required placeholder="Describe what happened, e.g. slipped on wet floor near the loading dock"></textarea>
+    <fieldset><legend>Anyone injured?</legend><div class="radio-row"><label><input type="radio" name="inj" value="no" checked> No</label><label><input type="radio" name="inj" value="yes"> Yes</label></div></fieldset>
+    <fieldset><legend>Risk rating (likelihood × severity)</legend>
+      <div class="table-wrap"><table class="matrix" aria-label="Risk matrix">
+        <caption class="sr-only">Choose likelihood and severity</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Likelihood</span></th><th scope="col">Minor</th><th scope="col">Moderate</th><th scope="col">Serious</th><th scope="col">Severe</th></tr></thead>
+        <tbody id="mx"></tbody>
+      </table></div>
+      <p id="riskOut" role="status" class="small">No rating chosen.</p>
+    </fieldset>
+    <div class="row"><button type="button" id="aiCat">✦ AI: suggest category</button><button type="submit" class="primary">Submit report</button></div>
+    <div id="catOut" aria-live="polite" class="small" style="margin-top:.5rem"></div>
+    <p id="incMsg" role="status" class="small"></p>
+  </form>
+  <div class="stack">
+    <div class="card">
+      <h2>Recent reports <span class="chip">Example data</span></h2>
+      <div class="table-wrap"><table><caption class="sr-only">Recent incident reports</caption><thead><tr><th scope="col">Ref</th><th scope="col">Type</th><th scope="col">Location</th><th scope="col">Risk</th><th scope="col">Status</th></tr></thead><tbody id="incRows"></tbody></table></div>
+    </div>
+    <div class="card ai">
+      <h2><span class="ai-tag">✦ AI categorisation</span> How it works</h2>
+      <p class="small">The assistant reads the description and suggests an incident category and likely cause, using keyword rules. The reporter confirms or changes the suggestion before submitting.</p>
+      <p class="ai-note">Simulated in the browser. No text is sent to an AI service.</p>
+    </div>
+  </div>
+</div>
+
+</section>
+</main>
+<footer class="foot">
+  <p>Concept demo by 92 Logics — <a href="https://www.92logics.com">https://www.92logics.com</a></p>
+  <p class="small">Independent concept with fictional example data. Not affiliated with, and not based on the screens, code or data of, any existing product.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
